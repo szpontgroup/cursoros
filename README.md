@@ -1,6 +1,8 @@
 <div align="center">
 
-# 🟢 CursorOS
+<img src="assets/cursoros-logo.svg" alt="CursorOS logo" width="180" />
+
+# CursorOS
 
 ### Your system. Your choices.
 
