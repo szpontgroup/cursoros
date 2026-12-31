@@ -367,3 +367,27 @@ p,.lead,.section-head>p,.roadmap p,.join-card>p,.glass-card p,.note{font-size:12
  .two .glass-card:nth-child(even),#about .three .glass-card:nth-child(even){transform:rotate(.7deg) translateX(5px)}
  .steps article:nth-child(even){transform:translateX(5px) rotate(.4deg)}
 }
+
+
+/* Larger, readable pixel labels on interactive controls */
+.btn,.github,.text-link,.links a,.language button{
+ font-family:var(--pixel)!important;
+ font-size:11px!important;
+ line-height:1.9!important;
+}
+.btn{padding:16px 21px;min-height:56px;letter-spacing:0}
+.github{padding:14px 18px}
+.links a{display:inline-block;padding:8px 0}
+.language button{padding:8px 5px}
+@media(max-width:900px){
+ .links a{font-size:10px!important}
+ .github{font-size:10px!important}
+ .btn{font-size:10px!important}
+}
+@media(max-width:600px){
+ .btn{font-size:9px!important;padding:14px 13px;min-height:52px}
+ .github{font-size:9px!important;padding:12px 13px}
+ .links a{font-size:9px!important;padding:14px 0}
+ .text-link{font-size:9px!important}
+ .language button{font-size:9px!important}
+}
