@@ -6,3 +6,10 @@ rm -f /etc/os-release
 cp /usr/share/cursoros/os-release /etc/os-release
 id live >/dev/null 2>&1 || useradd -m -G wheel,video,input -s /bin/bash live
 passwd -d live >/dev/null
+
+# NVIDIA: nvidia-utils blokuje automatyczne ładowanie nouveau. Karty starsze niż Turing
+# nie działają na nvidia-open, więc dla nich ładujemy nouveau ręcznie (nazwa omija blacklist).
+case "$(python3 -I -c 'import sys; sys.path.insert(0, "/usr/local/lib/cursoros"); import gpu; d, h = gpu.detect(); print(d, h)' || true)" in
+    "old "*)      modprobe nouveau || true ;;
+    "open False") touch /etc/cursoros-nvidia ;;   # zmienne NVIDIA dla Hyprland
+esac

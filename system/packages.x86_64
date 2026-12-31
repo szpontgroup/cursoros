@@ -41,6 +41,10 @@ vulkan-radeon
 vulkan-intel
 vulkan-nouveau
 vulkan-icd-loader
+nvidia-open
+nvidia-utils
+egl-wayland
+libva-nvidia-driver
 noto-fonts
 noto-fonts-emoji
 ttf-jetbrains-mono-nerd

@@ -98,7 +98,8 @@ Instalator sam wykrywa kartę:
 - **GTX 10xx i starsze:** `nvidia-open` ich nie obsługuje, zostaje nouveau.
 - **Laptop z Intel/AMD + NVIDIA:** sterownik się instaluje, ale obraz dalej daje układ Intel/AMD.
 
-Live ISO startuje na nouveau; `nvidia-open` działa dopiero po instalacji. Nie testowałem tego
+Live ISO też używa `nvidia-open`; na starszych kartach samo przełącza się na nouveau.
+Nie testowałem tego
 na prawdziwej karcie NVIDIA. Przy czarnym ekranie po instalacji przejdź na konsolę (Ctrl+Alt+F3),
 usuń pakiety: `sudo pacman -Rns nvidia-open nvidia-utils libva-nvidia-driver`, w
 `/etc/mkinitcpio.conf` wyczyść `nvidia*` z `MODULES` i dodaj `kms` do `HOOKS`, potem
