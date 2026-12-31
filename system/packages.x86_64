@@ -1,0 +1,65 @@
+# pulpit
+hyprland
+noctalia
+noctalia-greeter
+greetd
+xdg-desktop-portal-hyprland
+xdg-desktop-portal-gtk
+xorg-xwayland
+qt5-wayland
+qt6-wayland
+adw-gtk-theme
+# aplikacje
+firefox
+kitty
+nautilus
+gnome-text-editor
+# sieć, dźwięk, bluetooth
+networkmanager
+network-manager-applet
+nm-connection-editor
+pipewire
+pipewire-alsa
+pipewire-pulse
+pipewire-jack
+wireplumber
+bluez
+bluez-utils
+# narzędzia systemowe
+polkit
+upower
+power-profiles-daemon
+brightnessctl
+playerctl
+wl-clipboard
+grim
+slurp
+xdg-user-dirs
+# grafika i czcionki
+mesa
+vulkan-radeon
+vulkan-intel
+vulkan-nouveau
+vulkan-icd-loader
+noto-fonts
+noto-fonts-emoji
+ttf-jetbrains-mono-nerd
+inter-font
+# instalator
+python
+python-gobject
+python-cairo
+plymouth
+flatpak
+wpa_supplicant
+wireless-regdb
+xfsprogs
+gtk4
+libadwaita
+arch-install-scripts
+gptfdisk
+grub
+efibootmgr
+os-prober
+dosfstools
+e2fsprogs

@@ -1,0 +1,20 @@
+name: Build CursorOS ISO
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    container:
+      image: archlinux:latest
+      options: --privileged
+    steps:
+      - run: pacman -Syu --noconfirm archiso git
+      - uses: actions/checkout@v4
+      - run: bash system/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cursoros-iso
+          path: system/out/*.iso
+          compression-level: 0

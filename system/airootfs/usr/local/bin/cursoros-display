@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Dopasowuje rozdzielczość i skalę ekranu (szczególnie w maszynach wirtualnych)."""
+import json
+import re
+import subprocess
+import time
+
+VM_W, VM_H = 1920, 1080       # w VM celujemy w Full HD
+HIDPI_W, HIDPI_H = 1920, 1200  # do tej rozdzielczości bez powiększania
+
+
+def parse(modes):
+    for text in modes:
+        found = re.match(r"(\d+)x(\d+)@([\d.]+)", text)
+        if found:
+            yield int(found[1]), int(found[2]), float(found[3])
+
+
+def plan(monitor, vm):
+    """Zwraca (tryb, skala) do ustawienia albo None, gdy nic nie trzeba zmieniać."""
+    width, height, scale = monitor["width"], monitor["height"], monitor["scale"]
+    current = (width, height, monitor["refreshRate"])
+    modes = list(parse(monitor.get("availableModes", [])))
+    if vm:
+        # VM zwykle startuje w małym trybie: bierzemy 1920x1080 albo największy mieszczący się
+        fitting = [m for m in modes if m[0] <= VM_W and m[1] <= VM_H]
+        full = [m for m in fitting if m[:2] == (VM_W, VM_H)]
+        best = max(full or fitting, key=lambda m: (m[0] * m[1], m[2]), default=current)
+    else:
+        # prawdziwy ekran: tryb "preferred" to rozdzielczość natywna
+        best = current
+    w, h, rate = best
+    new_scale = 1 if w <= HIDPI_W and h <= HIDPI_H else scale
+    if (w, h) == (width, height) and new_scale == scale:
+        return None
+    return f"{w}x{h}@{rate:.2f}", new_scale
+
+
+def main():
+    vm = subprocess.run(["systemd-detect-virt", "--vm", "--quiet"]).returncode == 0
+    time.sleep(1)
+    out = subprocess.run(["hyprctl", "monitors", "-j"], capture_output=True, text=True)
+    if out.returncode:
+        return
+    for monitor in json.loads(out.stdout):
+        change = plan(monitor, vm)
+        if change:
+            mode, scale = change
+            subprocess.run(["hyprctl", "eval",
+                            f'hl.monitor({{ output = "{monitor["name"]}", mode = "{mode}", '
+                            f'position = "auto", scale = {scale} }})'])
+    time.sleep(1)
+
+
+if __name__ == "__main__":
+    main()

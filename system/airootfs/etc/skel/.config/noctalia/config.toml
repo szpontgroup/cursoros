@@ -1,0 +1,39 @@
+# CursorOS: Catppuccin na czarnym tle
+[shell]
+setup_wizard_enabled = false
+telemetry_enabled = false
+polkit_agent = true
+font_family = "Inter"
+
+[theme]
+mode = "dark"
+source = "builtin"
+builtin = "Catppuccin"
+pure_black_dark = true
+
+[wallpaper]
+enabled = true
+directory = "/usr/share/backgrounds/cursoros"
+
+[wallpaper.default]
+path = "/usr/share/backgrounds/cursoros/wallpaper.png"
+
+[bar.main]
+position = "top"
+thickness = 34
+radius = 14
+margin_ends = 10
+margin_edge = 8
+start = ["launcher", "workspaces"]
+center = ["clock"]
+end = ["tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "control-center", "session"]
+
+[dock]
+enabled = true
+position = "bottom"
+icon_size = 42
+radius = 18
+pinned = ["firefox", "kitty", "org.gnome.Nautilus"]
+
+[widget.launcher]
+custom_image = "/usr/share/cursoros/logo.png"

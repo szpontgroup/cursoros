@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Install CursorOS
+Name[pl]=Zainstaluj CursorOS
+Exec=cursoros-installer
+Icon=cursoros
+Categories=System;

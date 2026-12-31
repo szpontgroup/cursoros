@@ -79,6 +79,8 @@ These components are planned. The project will prefer existing, well-maintained 
 
 CursorOS is currently in **early development / planning**. The priorities are to establish the system architecture, build a reliable installation process, and validate the core desktop before adding optional tools.
 
+An experimental, untested first version of the live ISO profile and installer is in [system/](system/README.md) (documentation in Polish).
+
 See [ROADMAP.md](ROADMAP.md) for the current direction.
 
 ## 🤝 Community and feedback
