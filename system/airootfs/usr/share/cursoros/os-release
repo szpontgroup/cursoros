@@ -1,0 +1,7 @@
+NAME="CursorOS"
+PRETTY_NAME="CursorOS"
+ID=cursoros
+ID_LIKE=arch
+BUILD_ID=rolling
+ANSI_COLOR="1;37"
+HOME_URL="https://archlinux.org/"

@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=CursorOS
+Description=CursorOS: logo i pikselowe kolko
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/cursoros
+ScriptFile=/usr/share/plymouth/themes/cursoros/cursoros.script

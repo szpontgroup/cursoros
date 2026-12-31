@@ -1,0 +1,61 @@
+# CursorOS: kursor wysuwa się z ciemności i pojawia się nazwa.
+Window.SetBackgroundTopColor(0, 0, 0);
+Window.SetBackgroundBottomColor(0, 0, 0);
+
+cx = Window.GetX() + Window.GetWidth() / 2;
+cy = Window.GetY() + Window.GetHeight() / 2;
+
+logo_image = Image("logo.png");
+logo_x = cx - logo_image.GetWidth() / 2;
+logo_y = cy - logo_image.GetHeight() / 2 - 50;
+
+glow_image = Image("glow.png");
+glow = Sprite(glow_image);
+glow.SetPosition(cx - glow_image.GetWidth() / 2, cy - glow_image.GetHeight() / 2 - 50, 0);
+
+logo = Sprite(logo_image);
+logo.SetOpacity(0);
+
+name_image = Image("name.png");
+name = Sprite(name_image);
+name.SetOpacity(0);
+name_x = cx - name_image.GetWidth() / 2;
+name_y = logo_y + logo_image.GetHeight() + 30;
+
+for (i = 0; i < 60; i++)
+  frames[i] = Image("spin-" + i + ".png");
+spinner = Sprite(frames[0]);
+spinner.SetPosition(cx - frames[0].GetWidth() / 2, Window.GetY() + Window.GetHeight() * 0.82, 1);
+spinner.SetOpacity(0);
+
+fun clamp(v) {
+  if (v < 0) return 0;
+  if (v > 1) return 1;
+  return v;
+}
+
+fun ease(v) {
+  r = 1 - clamp(v);
+  return 1 - r * r * r;
+}
+
+tick = 0;
+fun refresh() {
+  tick++;
+
+  # logo wysuwa się od dołu
+  appear = ease(tick / 35);
+  logo.SetPosition(logo_x, logo_y + (1 - appear) * 18, 2);
+  logo.SetOpacity(appear);
+
+  # poświata powoli oddycha
+  glow.SetOpacity(clamp(tick / 60) * (0.85 + 0.15 * Math.Sin(tick / 30)));
+
+  shown = ease((tick - 24) / 35);
+  name.SetPosition(name_x, name_y + (1 - shown) * 10, 2);
+  name.SetOpacity(shown);
+
+  spinner.SetImage(frames[Math.Int(tick * 1.2) % 60]);
+  spinner.SetOpacity(clamp((tick - 30) / 30));
+}
+Plymouth.SetRefreshFunction(refresh);

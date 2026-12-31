@@ -1,0 +1,11 @@
+[Unit]
+Description=CursorOS live session setup
+Before=greetd.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/cursoros-live-setup
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,9 @@
+[session]
+default = "Hyprland"
+
+[appearance]
+scheme = "Catppuccin"
+
+[appearance.wallpaper]
+path = "/usr/share/backgrounds/cursoros/wallpaper.png"
+fill_mode = "crop"
