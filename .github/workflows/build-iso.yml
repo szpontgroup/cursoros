@@ -1,8 +1,8 @@
 name: Build CursorOS ISO
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
+permissions:
+  contents: write
 jobs:
   iso:
     runs-on: ubuntu-latest
@@ -10,11 +10,22 @@ jobs:
       image: archlinux:latest
       options: --privileged
     steps:
-      - run: pacman -Syu --noconfirm archiso git
+      - run: pacman -Syu --noconfirm archiso git github-cli
       - uses: actions/checkout@v4
       - run: bash system/build.sh
-      - uses: actions/upload-artifact@v4
-        with:
-          name: cursoros-iso
-          path: system/out/*.iso
-          compression-level: 0
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd system/out
+          sha256sum *.iso > SHA256SUMS
+          # GitHub przyjmuje pliki w wydaniu tylko poniżej 2 GiB
+          for iso in *.iso; do
+            if [ "$(stat -c %s "$iso")" -ge 2147000000 ]; then
+              split -b 1900M -d "$iso" "$iso.part"
+              rm "$iso"
+            fi
+          done
+          gh release create "iso-$GITHUB_RUN_NUMBER" ./* --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --prerelease --title "CursorOS ISO (testowe $GITHUB_RUN_NUMBER)" \
+            --notes "Eksperymentalny, nieprzetestowany obraz. Testuj na maszynie wirtualnej. Jeśli są pliki part00, part01: w Windows złóż je poleceniem copy /b NAZWA.part00+NAZWA.part01 cursoros.iso"

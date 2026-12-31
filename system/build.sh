@@ -8,6 +8,7 @@ releng=/usr/share/archiso/configs/releng
 command -v mkarchiso >/dev/null || { echo "Brak archiso: pacman -S archiso"; exit 1; }
 
 tmp=$(mktemp -d /var/tmp/cursoros.XXXXXX)
+chmod 755 "$tmp"                           # pacman (użytkownik alpm) musi tu wejść
 trap 'rm -rf --one-file-system "$tmp"' EXIT
 profile=$tmp/profile
 cp -a "$releng" "$profile"                 # oficjalna baza live ISO Archa

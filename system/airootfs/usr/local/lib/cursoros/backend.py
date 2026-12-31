@@ -151,6 +151,7 @@ def prepare_packages(extra):
     packages = [p for p in (SHARE / "target-packages.txt").read_text().split() if p]
     packages += [p for p in extra if p not in packages]
     with tempfile.TemporaryDirectory() as db:
+        os.chmod(db, 0o755)     # pacman 7 pobiera jako użytkownik "alpm", musi tu wejść
         run("pacman", "-Sy", "--dbpath", db, "--logfile", "/dev/null")
         out = subprocess.run(["pacman", "-Sp", "--dbpath", db, "--print-format", "%n", *packages],
                              capture_output=True, text=True)
