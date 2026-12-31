@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/cursoros-logo.svg" alt="CursorOS logo" width="180" />
+<img src="assets/cursoros-logo.webp" alt="CursorOS logo" width="180" />
 
 # CursorOS
 
